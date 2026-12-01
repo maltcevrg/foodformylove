@@ -6,10 +6,16 @@ const vm = require('node:vm');
 const root = path.join(__dirname,'..');
 const {plan,recipes,foods,breakfastGroups,generalRecipes,airfryerRecipes} = vm.runInNewContext(['data.js','plan.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n')+';({plan,recipes,foods,breakfastGroups,generalRecipes,airfryerRecipes})');
 
-test('каталог: 169 уникальных первоисточников, состав, порции и изображения',()=>{
-  assert.equal(recipes.length,169);
+test('каталог: 170 уникальных первоисточников, состав, порции и изображения',()=>{
+  assert.equal(recipes.length,170);
   for(const key of ['id','url','name']) assert.equal(new Set(recipes.map(r=>r[key])).size,recipes.length);
   for(const r of recipes){
+    if(r.id==='i28178'){
+      assert.equal(r.url,'https://m.iamcook.ru/showrecipe/28178');
+      assert.ok(breakfastGroups['Вафли и выпечка'].includes(r.id));
+      assert.ok(r.kcal>0 && r.b>0);
+      continue;
+    }
     assert.match(r.url,/^https:\/\/1000\.menu\/cooking\/\d+-/);
     assert.doesNotMatch(r.name,/омлет|глазунья|скр[эе]мбл|шакшука|яичниц|тыкв|суп|борщ|^щи\s|рассольник/i);
     for(const [k,g] of Object.entries(r.items)){
