@@ -72,3 +72,8 @@ html.sunset ::selection{background:#cf875755}
 #fortuneResult{min-height:58px;display:grid;place-items:center;color:var(--muted)}
 #fortuneResult button{white-space:normal;max-width:100%}
 @media(max-width:525px){.fortune-body{padding:18px 14px}.fortune-body h2{font-size:26px}}
+
+.pin-button{margin:8px 0;width:100%;justify-content:center;border:1px solid var(--line);background:var(--sheet);color:var(--muted)}
+.pin-button[aria-pressed="true"]{background:var(--pale);color:var(--ink);border-color:var(--leaf)}
+
+.cardbody .recipe-caption,.modalbody .recipe-caption{font-style:italic;color:var(--copper);font-size:14px;line-height:1.5;margin:10px 0}
